@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="LearnAndBuildWithRutuja — interactive end-to-end learning hub for DevOps tools, AWS, Azure and GCP: lessons, commands, roadmap, terminal practice, quiz and cheat sheets." />
+<link rel="icon" href="data:," />
+<title>LearnAndBuildWithRutuja — DevOps, AWS, Azure, GCP Learning Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#home"><span class="brand-mark">&lt;/&gt;</span>
+      <span>LearnAndBuildWithRutuja<small>DevOps · AWS · Azure · GCP</small></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#topics">Topics</a><a href="#roadmap">Roadmap</a><a href="#compare">AWS vs Azure vs GCP</a>
+      <a href="#terminal">Terminal</a><a href="#quiz">Quiz</a><a href="#cheatsheet">Cheat Sheet</a>
+      <a href="#github-pages">GitHub Pages</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light and dark theme">☀</button>
+  </div>
+</header>
+
+<main id="home">
+  <!-- ================= HERO ================= -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span> LearnAndBuildWithRutuja · End-to-end learning · Beginner to job-ready</span>
+        <h1>Learn <span class="c-devops">DevOps</span>, <span class="c-aws">AWS</span>,
+          <span class="c-azure">Azure</span> &amp; <span class="c-gcp">GCP</span> — one interactive hub.</h1>
+        <p class="lede">Every tool and cloud service explained simply: what it is, key concepts,
+          step-by-step learning path, real commands you can copy, interview questions and a hands-on task.
+          Practice in the terminal, test yourself in the quiz, then publish this page on GitHub Pages.</p>
+        <form class="searchbar" id="searchForm">
+          <input id="searchInput" type="search" placeholder="Search a topic… e.g. Kubernetes, S3, AKS, Terraform" aria-label="Search topics">
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <div class="hero-stats">
+          <div class="stat"><b id="statTopics">34</b><span>Learning topics</span></div>
+          <div class="stat"><b>4</b><span>Tracks: DevOps + 3 clouds</span></div>
+          <div class="stat"><b>170+</b><span>Copy-ready commands</span></div>
+          <div class="stat"><b id="statQuiz">12</b><span>Quiz questions</span></div>
+        </div>
+      </div>
+      <aside class="progress-card" aria-label="Your progress">
+        <h3>Your progress</h3>
+        <p>Open any topic, learn it, then tap <b>Mark done</b>. Progress shows here for this session.</p>
+        <div class="ring-row">
+          <div class="ring" id="progressRing"><div class="ring-in" id="progressPct">0%</div></div>
+          <div>
+            <b id="progressText" style="font-size:19px">0 of 34 topics done</b>
+            <p id="progressMsg">Start with Linux &amp; Git — every DevOps journey begins there.</p>
+          </div>
+        </div>
+        <div class="bar"><i id="progressBar"></i></div>
+        <div class="cloud-chips">
+          <span class="chip-devops">● DevOps Tools</span><span class="chip-aws">● AWS</span>
+          <span class="chip-azure">● Azure</span><span class="chip-gcp">● GCP</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= PIPELINE SIMULATOR ================= -->
+  <section class="section wrap" aria-label="CI CD pipeline simulator">
+    <div class="sec-head">
+      <div><h2>▶ Run a real CI/CD pipeline</h2>
+      <p>The same flow from your Jenkins project — code push to live deployment. Press run and watch every stage.</p></div>
+    </div>
+    <div class="pipe-card">
+      <div class="pipe-flow" id="pipeFlow"></div>
+      <div class="pipe-log" id="pipeLog">$ ready — press “Run pipeline” to start the build…</div>
+      <div class="pipe-actions">
+        <button class="btn" id="runPipeBtn" type="button">▶ Run pipeline</button>
+        <button class="btn ghost" id="resetPipeBtn" type="button">Reset</button>
+        <span class="pipe-status" id="pipeStatus">Idle</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOPICS ================= -->
+  <section class="section wrap" id="topics">
+    <div class="sec-head">
+      <div><h2>All topics — end to end</h2>
+      <p>Filter by track, search anything, and tap <b>Learn</b> for the full lesson: concepts, steps, commands, interview Q&amp;A and a practice task.</p></div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter topics">
+      <button class="filter-btn active" type="button" data-filter="all">All topics</button>
+      <button class="filter-btn" type="button" data-filter="devops">DevOps Tools</button>
+      <button class="filter-btn" type="button" data-filter="aws">AWS</button>
+      <button class="filter-btn" type="button" data-filter="azure">Azure</button>
+      <button class="filter-btn" type="button" data-filter="gcp">GCP</button>
+    </div>
+    <div class="grid" id="topicGrid"></div>
+  </section>
+
+  <!-- ================= ROADMAP ================= -->
+  <section class="section wrap" id="roadmap">
+    <div class="sec-head">
+      <div><h2>12-week learning roadmap</h2>
+      <p>Follow the phases in order. Tap any phase to jump to its topics.</p></div>
+    </div>
+    <div class="road" id="roadmapList"></div>
+  </section>
+
+  <!-- ================= COMPARE ================= -->
+  <section class="section wrap" id="compare">
+    <div class="sec-head">
+      <div><h2>AWS vs Azure vs GCP — same service, 3 names</h2>
+      <p>Interview favourite. Tap any row to highlight it while you revise.</p></div>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead><tr><th>Service type</th><th class="aws-h">AWS</th><th class="azure-h">Azure</th><th class="gcp-h">GCP</th></tr></thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= TERMINAL ================= -->
+  <section class="section wrap" id="terminal">
+    <div class="sec-head">
+      <div><h2>Practice terminal</h2>
+      <p>Type real DevOps &amp; cloud commands and see sample output. Try <span class="mono">help</span> to see everything it understands.</p></div>
+    </div>
+    <div class="term">
+      <div class="term-head"><i style="background:#fb7185"></i><i style="background:#fbbf24"></i><i style="background:#4ade80"></i>
+        <span>rutuja@LearnAndBuildWithRutuja: ~</span></div>
+      <div class="term-out" id="termOut" aria-live="polite"></div>
+      <form class="term-in" id="termForm">
+        <label for="termInput">$</label>
+        <input id="termInput" type="text" placeholder="type a command… e.g. kubectl get pods" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="submit">Run</button>
+      </form>
+    </div>
+    <div class="try-row" id="tryRow"></div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="section wrap" id="quiz">
+    <div class="sec-head">
+      <div><h2>Interview quiz</h2>
+      <p>Real questions from DevOps, AWS, Azure and GCP interviews — with explanations after every answer.</p></div>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-top">
+        <span class="pill" id="quizMeta">Question 1</span>
+        <span class="quiz-score">Score <b id="quizScore">0</b> / <span id="quizTotal">12</span></span>
+      </div>
+      <div class="bar"><i id="quizBar"></i></div>
+      <p class="quiz-q" id="quizQ"></p>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="quiz-feed" id="quizFeed"></div>
+      <div class="pipe-actions">
+        <button class="btn" id="quizNext" type="button" style="display:none">Next question →</button>
+        <button class="btn ghost" id="quizRestart" type="button">Restart quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHEAT SHEET ================= -->
+  <section class="section wrap" id="cheatsheet">
+    <div class="sec-head">
+      <div><h2>Command cheat sheet</h2>
+      <p>The commands you will use daily. Tap <b>Copy</b> on any command to use it in your own terminal.</p></div>
+    </div>
+    <div class="cheat-grid" id="cheatGrid"></div>
+  </section>
+
+  <!-- ================= GITHUB PAGES ================= -->
+  <section class="section wrap" id="github-pages">
+    <div class="sec-head">
+      <div><h2>Publish this site on GitHub Pages</h2>
+      <p>Download the 3 files, push them to a GitHub repo, turn on Pages — you get a live link. Exactly the format you asked for.</p></div>
+    </div>
+    <div class="gh-card">
+      <div class="file-grid">
+        <div class="file-card">
+          <div class="fname">index.html</div>
+          <p>Page structure — hero, topics, roadmap, terminal, quiz. Links the CSS &amp; JS files.</p>
+          <button class="btn small" type="button" data-download="index">⬇ Download index.html</button>
+        </div>
+        <div class="file-card">
+          <div class="fname">style.css</div>
+          <p>All design — dark/light theme, cards, pipeline, terminal, mobile responsive layout.</p>
+          <button class="btn small" type="button" data-download="style">⬇ Download style.css</button>
+        </div>
+        <div class="file-card">
+          <div class="fname">script.js</div>
+          <p>All interactivity — lessons data, search, filters, pipeline run, terminal, quiz, copy buttons.</p>
+          <button class="btn small" type="button" data-download="script">⬇ Download script.js</button>
+        </div>
+        <div class="file-card">
+          <div class="fname">README.md</div>
+          <p>Repo front page — LearnAndBuildWithRutuja intro, features, file structure and GitHub Pages steps.</p>
+          <button class="btn small" type="button" data-download="readme">⬇ Download README.md</button>
+        </div>
+      </div>
+      <button class="btn" type="button" id="downloadAll">⬇ Download all files (3 site files + README)</button>
+
+      <h3 style="margin:26px 0 10px">Your live link will look like this</h3>
+      <div class="repo-row">
+        <input id="repoName" type="text" value="learn-and-build-with-rutuja" aria-label="GitHub repository name" autocapitalize="off" spellcheck="false">
+        <button class="btn ghost" type="button" id="copyLinkBtn">Copy preview</button>
+      </div>
+      <div class="link-preview" id="linkPreview">https://Rutuja-Naik07.github.io/learn-and-build-with-rutuja/</div>
+
+      <ol class="steps">
+        <li><b>Create repo:</b> GitHub → New repository → name it (e.g. <code class="inline">learn-and-build-with-rutuja</code>) → Public → Create.</li>
+        <li><b>Upload files:</b> Add file → Upload files → drop <code class="inline">index.html</code>, <code class="inline">style.css</code>, <code class="inline">script.js</code> in the repo root → Commit changes.</li>
+        <li><b>Open Settings:</b> In the repo, click <b>Settings</b> → left sidebar <b>Pages</b>.</li>
+        <li><b>Select branch:</b> Source = <b>Deploy from a branch</b> → Branch = <code class="inline">main</code> → Folder = <code class="inline">/ (root)</code>.</li>
+        <li><b>Save:</b> Click <b>Save</b> and wait 1–2 minutes for GitHub to publish.</li>
+        <li><b>Live link:</b> Refresh the Pages screen — your link appears: <code class="inline">https://Rutuja-Naik07.github.io/repo-name/</code> 🎉</li>
+      </ol>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">
+        Important: the 3 files must sit in the <b>root</b> of the <code class="inline">main</code> branch (not inside a folder),
+        and the home file name must be exactly <code class="inline">index.html</code> — that is what GitHub Pages opens first.
+        Every future push to <code class="inline">main</code> updates the live site automatically.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><b style="color:var(--ink);font-size:17px">LearnAndBuildWithRutuja</b><br>
+      Built by Rutuja Naik — DevOps Engineer, Pune. Learn it, build it, deploy it.</div>
+    <div>
+      <a href="https://github.com/Rutuja-Naik07" target="_blank" rel="noopener">GitHub: Rutuja-Naik07 ↗</a><br>
+      <a href="#github-pages">Publish on GitHub Pages ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= LESSON MODAL ================= -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
